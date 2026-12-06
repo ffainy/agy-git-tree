@@ -1,0 +1,10 @@
+{
+  "name": "agy-git-tree",
+  "displayName": "AGY Git Tree",
+  "version": "1.0.0",
+  "description": "Read-only workspace file tree with Git status indicators, inline file preview, and diff viewer for the Antigravity auxiliary pane.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "farfaraway"
+  }
+}

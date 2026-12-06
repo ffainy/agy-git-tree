@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Git Tree</title>
+  <script src="/preload.js"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="toolbar">
+      <div class="toolbar-row toolbar-top">
+        <div class="workspace-group">
+          <span class="ws-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor">
+              <path d="M1.75 2.5A1.75 1.75 0 0 0 0 4.25v8.5C0 13.716.784 14.5 1.75 14.5h12.5A1.75 1.75 0 0 0 16 12.75v-6.5A1.75 1.75 0 0 0 14.25 4.5H7.53L6.28 2.97A1.75 1.75 0 0 0 4.92 2.5H1.75Z"/>
+            </svg>
+          </span>
+          <span id="ws-name" class="ws-name" title="">Loading workspace...</span>
+          <select id="ws-select" class="ws-select" hidden aria-label="Workspace root"></select>
+        </div>
+
+        <div class="branch-stats-group">
+          <span id="branch-badge" class="branch-badge" hidden title=""></span>
+          <button id="stats-pill-btn" class="stats-pills" type="button" hidden title="Toggle changes-only filter"></button>
+          <button id="refresh-btn" class="icon-btn" type="button" title="Refresh tree (Git status)">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13.5 8a5.5 5.5 0 1 1-1.45-3.72"/>
+              <path d="M13.5 2.5v2.75h-2.75"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar-row toolbar-controls">
+        <div class="filter-box">
+          <svg class="filter-icon" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65">
+            <circle cx="7" cy="7" r="4.5"/>
+            <path d="M10.5 10.5L14 14" stroke-linecap="round"/>
+          </svg>
+          <input id="filter-input" type="text" placeholder="Filter files or paths..." autocomplete="off" spellcheck="false" />
+          <button id="filter-clear-btn" class="filter-clear" type="button" hidden title="Clear filter">✕</button>
+        </div>
+
+        <div class="toggle-group">
+          <button id="changes-only-btn" class="toggle-btn" type="button" title="Show changed files only">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="4.5" cy="4" r="1.75"/>
+              <circle cx="4.5" cy="12" r="1.75"/>
+              <circle cx="11.5" cy="6" r="1.75"/>
+              <path d="M4.5 5.75v4.5M11.5 7.75c0 2.5-2.5 2.5-7 2.5"/>
+            </svg>
+            <span>Changes</span>
+          </button>
+          <button id="ignored-btn" class="toggle-btn" type="button" title="Toggle ignored files (.gitignore)">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1.5 8s2.5-4 6.5-4 6.5 4 6.5 4-2.5 4-6.5 4-6.5-4-6.5-4Z"/>
+              <circle cx="8" cy="8" r="1.75"/>
+            </svg>
+          </button>
+          <button id="expand-all-btn" class="icon-btn" type="button" title="Expand all folders">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6l4-3 4 3M4 10l4 3 4-3"/>
+            </svg>
+          </button>
+          <button id="collapse-all-btn" class="icon-btn" type="button" title="Collapse all folders">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4l4 3 4-3M4 12l4-3 4 3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="split-container" class="split-container">
+      <section id="tree-pane" class="tree-pane" aria-label="Workspace file tree">
+        <div id="tree-status-banner" class="tree-banner" hidden></div>
+        <div id="tree-root" class="tree-root" role="tree"></div>
+      </section>
+
+      <div id="splitter" class="splitter" hidden role="separator" aria-orientation="horizontal" title="Drag to resize"></div>
+
+      <section id="detail-pane" class="detail-pane" hidden aria-label="File preview and diff">
+        <div class="detail-header">
+          <div class="detail-file-info">
+            <span id="detail-badge" class="status-badge" hidden></span>
+            <span id="detail-path" class="detail-path" title=""></span>
+            <span id="detail-diff-stats" class="detail-diff-stats" hidden></span>
+          </div>
+          <div class="detail-actions">
+            <div id="mode-switch" class="mode-switch" hidden>
+              <button id="mode-diff-btn" class="mode-btn" type="button">Diff</button>
+              <button id="mode-preview-btn" class="mode-btn" type="button">Preview</button>
+            </div>
+            <button id="wrap-btn" class="icon-btn" type="button" title="Toggle line wrap">
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2.5 4h11M2.5 8h8a2 2 0 1 1 0 4H8.5m0 0l1.5-1.5M8.5 12l1.5 1.5M2.5 12h3"/>
+              </svg>
+            </button>
+            <button id="copy-path-btn" class="icon-btn" type="button" title="Copy @relative/path for chat">
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/>
+                <path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/>
+              </svg>
+            </button>
+            <button id="maximize-btn" class="icon-btn" type="button" title="Expand preview to full panel / Restore split">
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 2.5h3.5V6M6 13.5H2.5V10M13.5 2.5L9.5 6.5M2.5 13.5l4-4"/>
+              </svg>
+            </button>
+            <button id="close-detail-btn" class="icon-btn" type="button" title="Close preview pane">✕</button>
+          </div>
+        </div>
+        <div id="detail-body" class="detail-body"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>
