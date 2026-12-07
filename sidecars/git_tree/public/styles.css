@@ -1,50 +1,50 @@
 :root {
   color-scheme: dark;
-  --ui-font: "Anthropic Sans Web Text", "Inter", "HarmonyOS Sans SC", "MiSans", "Segoe UI Variable Text", "Microsoft YaHei UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --ui-font: "Maple Mono NF CN", "HarmonyOS Sans SC", "MiSans", "Segoe UI Variable Text", "Microsoft YaHei UI", monospace;
   --mono-font: "Maple Mono NF CN", "Anthropic Mono Web", "Cascadia Code", "FiraCode Nerd Font Mono", "HarmonyOS Sans SC", Consolas, monospace;
 
-  --bg: var(--background, #141518);
-  --fg: var(--foreground, #eceef2);
-  --muted-bg: var(--muted, rgba(255, 255, 255, 0.055));
-  --muted-fg: var(--muted-foreground, #969aa6);
-  --line-border: var(--border, rgba(255, 255, 255, 0.095));
-  --divider-col: rgba(255, 255, 255, 0.07);
-  --card-bg: var(--card, rgba(255, 255, 255, 0.03));
-  --surface-header: rgba(255, 255, 255, 0.025);
-  --control-bg: rgba(255, 255, 255, 0.055);
-  --control-hover: rgba(255, 255, 255, 0.095);
-  --input-bg: rgba(0, 0, 0, 0.24);
-  --accent-warm: #d97757;
-  --primary-fg: var(--primary, #d97757);
-  --focus-ring: rgba(217, 119, 87, 0.25);
+  --bg: var(--background, #131a14);
+  --fg: var(--foreground, #dcead7);
+  --muted-bg: var(--muted, rgba(180, 224, 190, 0.06));
+  --muted-fg: var(--muted-foreground, #7d9681);
+  --line-border: var(--border, rgba(180, 224, 190, 0.10));
+  --divider-col: rgba(180, 224, 190, 0.08);
+  --card-bg: var(--card, rgba(180, 224, 190, 0.03));
+  --surface-header: rgba(180, 224, 190, 0.03);
+  --control-bg: rgba(180, 224, 190, 0.06);
+  --control-hover: rgba(180, 224, 190, 0.10);
+  --input-bg: rgba(8, 13, 9, 0.36);
+  --accent-warm: #57b885;
+  --primary-fg: var(--primary, #57b885);
+  --focus-ring: rgba(87, 184, 133, 0.28);
 
-  --git-M: #eab308;
-  --git-M-bg: rgba(234, 179, 8, 0.14);
-  --git-A: #4ade80;
-  --git-A-bg: rgba(74, 222, 128, 0.14);
-  --git-U: #4ade80;
-  --git-U-bg: rgba(74, 222, 128, 0.14);
-  --git-D: #f87171;
-  --git-D-bg: rgba(248, 113, 113, 0.15);
-  --git-R: #2dd4bf;
-  --git-R-bg: rgba(45, 212, 191, 0.14);
-  --git-C: #fb923c;
-  --git-C-bg: rgba(251, 146, 60, 0.15);
+  --git-M: #ebc975;
+  --git-M-bg: rgba(235, 201, 117, 0.14);
+  --git-A: #5ccb8a;
+  --git-A-bg: rgba(92, 203, 138, 0.14);
+  --git-U: #5ccb8a;
+  --git-U-bg: rgba(92, 203, 138, 0.14);
+  --git-D: #e87a7a;
+  --git-D-bg: rgba(232, 122, 122, 0.15);
+  --git-R: #6ecfa0;
+  --git-R-bg: rgba(110, 207, 160, 0.14);
+  --git-C: #eab308;
+  --git-C-bg: rgba(234, 179, 8, 0.15);
 
-  --diff-add-bg: rgba(74, 222, 128, 0.12);
-  --diff-add-gutter: rgba(74, 222, 128, 0.20);
-  --diff-del-bg: rgba(248, 113, 113, 0.13);
-  --diff-del-gutter: rgba(248, 113, 113, 0.21);
-  --diff-hunk-bg: rgba(147, 197, 253, 0.10);
-  --diff-hunk-fg: #93c5fd;
-  --gutter-border: rgba(255, 255, 255, 0.06);
+  --diff-add-bg: rgba(92, 203, 138, 0.12);
+  --diff-add-gutter: rgba(92, 203, 138, 0.20);
+  --diff-del-bg: rgba(232, 122, 122, 0.13);
+  --diff-del-gutter: rgba(232, 122, 122, 0.21);
+  --diff-hunk-bg: rgba(110, 207, 160, 0.10);
+  --diff-hunk-fg: #6ecfa0;
+  --gutter-border: rgba(180, 224, 190, 0.07);
 
-  --row-selected: rgba(217, 119, 87, 0.15);
-  --row-selected-border: rgba(217, 119, 87, 0.32);
-  --row-hover: rgba(255, 255, 255, 0.055);
-  --indent-guide: rgba(255, 255, 255, 0.065);
-  --toast-bg: rgba(30, 32, 37, 0.96);
-  --toast-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+  --row-selected: rgba(87, 184, 133, 0.16);
+  --row-selected-border: rgba(87, 184, 133, 0.36);
+  --row-hover: rgba(180, 224, 190, 0.055);
+  --indent-guide: rgba(180, 224, 190, 0.07);
+  --toast-bg: rgba(16, 22, 17, 0.96);
+  --toast-shadow: 0 8px 24px rgba(4, 10, 6, 0.44);
 }
 
 html[data-theme="light"] {
@@ -428,12 +428,12 @@ button, input, select {
   height: 30px;
   margin: 1px 8px;
   padding-right: 8px;
-  border-radius: 7px;
+  border-radius: 8px;
   border: 1px solid transparent;
   cursor: pointer;
   white-space: nowrap;
   gap: 5px;
-  transition: background-color 100ms ease, border-color 100ms ease;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
 }
 
 .tree-row:hover {
@@ -441,8 +441,22 @@ button, input, select {
 }
 
 .tree-row.selected {
-  background: var(--row-selected);
+  background: linear-gradient(90deg, var(--row-selected) 0%, rgba(255, 255, 255, 0.04) 100%);
   border-color: var(--row-selected-border);
+}
+
+.tree-row.selected::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  width: 3px;
+  height: 54%;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: var(--accent-warm);
+  box-shadow: 0 0 8px rgba(217, 119, 87, 0.5);
+  pointer-events: none;
 }
 
 .tree-indent {
@@ -702,7 +716,7 @@ button, input, select {
   text-overflow: ellipsis;
   white-space: nowrap;
   font-family: var(--mono-font);
-  font-size: 12.5px;
+  font-size: 13.5px;
 }
 
 .detail-path-dir {
@@ -782,8 +796,8 @@ button, input, select {
   overflow: auto;
   user-select: text;
   font-family: var(--mono-font);
-  font-size: 13px;
-  line-height: 1.64;
+  font-size: 14.5px;
+  line-height: 1.66;
 }
 
 .detail-notice {
@@ -811,7 +825,7 @@ button, input, select {
 
 .code-line-num, .diff-gutter {
   width: 1%;
-  min-width: 40px;
+  min-width: 44px;
   padding: 0 10px 0 8px;
   text-align: right;
   color: var(--muted-fg);
@@ -819,7 +833,7 @@ button, input, select {
   border-right: 1px solid var(--gutter-border);
   user-select: none;
   vertical-align: top;
-  font-size: 11.5px;
+  font-size: 12.5px;
 }
 
 .diff-sign {
@@ -867,8 +881,8 @@ button, input, select {
 }
 
 .diff-hunk-cell {
-  padding: 5px 12px;
-  font-size: 12px;
+  padding: 6px 12px;
+  font-size: 13px;
   border-top: 1px solid var(--divider-col);
   border-bottom: 1px solid var(--divider-col);
 }
@@ -931,8 +945,8 @@ button, input, select {
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 
 ::-webkit-scrollbar-track {
@@ -940,10 +954,10 @@ button, input, select {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(128, 128, 128, 0.28);
+  background: rgba(128, 128, 128, 0.22);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(128, 128, 128, 0.48);
+  background: rgba(128, 128, 128, 0.42);
 }
