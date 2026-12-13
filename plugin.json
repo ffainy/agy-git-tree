@@ -1,4 +1,5 @@
 {
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "agy-git-tree",
   "displayName": "AGY Git Tree",
   "version": "1.0.0",
