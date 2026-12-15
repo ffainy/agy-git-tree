@@ -1,31 +1,36 @@
 <div align="center">
   <img src="./assets/logo.svg" alt="AGY Git Tree Logo" width="112" height="112" />
   <h1>AGY Git Tree</h1>
-  <p><em>A read-only workspace file tree with Git status indicators, preview, and diff viewer in Antigravity's auxiliary pane.</em></p>
+  <p><em>Tuck a quiet, strictly read-only Git file tree and diff viewer into Antigravity's auxiliary pane.</em></p>
   <p><a href="./README.md">简体中文</a> · <strong>English</strong></p>
 </div>
 
-**AGY Git Tree** adds a lightweight, **strictly read-only** workspace directory tree to the Antigravity desktop auxiliary pane (Aux Pane). Built with zero external npm dependencies using only Node.js 22+ built-in modules and the official `sidecar_sdk`, every Git command it runs is read-only (`rev-parse` / `status` / `diff`), and its `sidecar.json` explicitly declares `allows_user_interactions: false` — it never modifies your working tree or staging area.
+When iterating on code inside Antigravity, you shouldn't have to bounce back and forth to an external IDE or terminal just to check which files changed, skim a diff, or grab a file path. **AGY Git Tree** keeps that everyday loop right inside the auxiliary pane: glance at your workspace tree while chatting, click any clean file for a read-only preview, click any modified file for a dual-gutter Unified Diff, and copy `@relative/path` mentions straight back into the prompt. Every operation is strictly read-only — it never touches your index or working tree, pauses automatically when hidden, and stays out of your way.
 
 ---
 
-## Features
+## What It Brings
 
-- **Git-Aware Directory Tree**: Displays `M` (modified), `A` (added), `U` (untracked), `D` (deleted, including virtual nodes for directories removed from disk but still in `HEAD`), `R` (renamed), and `C` (conflict) statuses, bubbling change counts up to parent folders.
-- **Filtering & Navigation**: Toggle changed files only (`Changes`), toggle `.gitignore` entries (`Show ignored`), filter paths in real time, and expand or collapse all folders in one click.
-- **Instant Preview & Diff**:
-  - Click an unchanged or ignored file to open a read-only **Preview** (numbered source lines, inline image preview, and safe binary/size guards).
-  - Click a modified file to open a dual-gutter **Unified Diff** with insertion/deletion stats, quick switching between `Diff / Preview`, and line-wrap toggle.
-- **One-Click `@path` Mention Copy**: Every tree row and detail header includes a copy button that copies `@relative/path` (automatically quoted if paths contain spaces) ready to paste into chat.
-- **Visibility-Gated Auto-Refresh**: Watches workspace files and key `.git` refs via `fs.watch` on the backend while gating frontend polling on `document.visibilityState`, pausing automatically when the pane is hidden with zero extra RPC or quota overhead.
+- **Glanceable Git-Aware Directory Tree**: Real-time badges for `M` (modified), `A` (staged added), `U` (untracked), `D` (deleted, including virtual folders removed from disk but still present in `HEAD`), `R` (renamed), and `C` (conflict), with change counts bubbled up to parent directories.
+- **Effortless Filtering, Preview & Diff**: Toggle changed files only (`Changes`), toggle `.gitignore` entries (`Show ignored`), filter paths in real time, and expand or collapse all folders in one click. Clean or ignored files open in a read-only **Preview** (numbered source lines, inline image preview, and binary/size guards); modified files open directly in a dual-gutter **Unified Diff** with insertion/deletion stats plus quick `Diff / Preview` and word-wrap toggles.
+- **One-Click `@path` Copy**: Every tree row and detail header carries a copy button that puts `@relative/path` (auto-quoted when paths contain spaces) onto your clipboard for immediate chat references.
+- **Strictly Read-Only & Visibility-Gated**: Runs only read-only Git queries (`rev-parse` / `status` / `diff`) with `allows_user_interactions: false` declared in `sidecar.json`; the backend watches workspace files and key `.git` refs via `fs.watch`, while the frontend pauses polling whenever `document.visibilityState` is hidden — zero extra RPC or quota overhead.
+- **Mossy Forest Palette & Monochrome Toolbar Icon**: Styled with a restrained mossy dark-forest palette and matching scrollbars, and bundled with a `currentColor` monochrome `assets/toolbar-icon.svg` that seamlessly snaps into `Hakiaura`'s top-right toolbar pin bar alongside native icons (idle mossy gray-green / hover mist-white / active emerald).
 
 ---
 
-## Installation
+## Installation & Technical Overview
 
-Clone the repository and enable it using either method:
+- **Requirement**: Node.js `22+` (pure ESM + official `sidecar_sdk`, zero build step, zero external npm dependencies).
+- **Validate, Install & Test**:
 
-**Option 1: Mount directly via `~/.gemini/config/plugins.json` (Recommended)**
+```bash
+agy plugin validate --strict .   # Validate manifest and sidecar configuration
+agy plugin install .             # Install into local Antigravity plugins directory
+npm test                         # Run unit and Sidecar integration tests
+```
+
+- **Local Development Mounting**: Point `~/.gemini/config/plugins.json` directly at the source parent directory (avoid `mklink /J` on Windows, as Antigravity Language Server skips NTFS Junctions):
 
 ```json
 {
@@ -38,35 +43,8 @@ Clone the repository and enable it using either method:
 }
 ```
 
-**Option 2: Install via `agy` CLI**
-
-```bash
-agy plugin install /path/to/agy-git-tree
-```
-
-> On Windows, do not use `mklink /J` inside `~/.gemini/config/plugins/`: Antigravity's plugin scanner skips NTFS Junctions.
-
-Once enabled, switch to **Git Tree** in the Antigravity right auxiliary pane.
-
----
-
-## Structure & Verification
-
-```text
-agy-git-tree/
-├── plugin.json                        # Plugin manifest
-├── assets/logo.svg                    # Plugin emblem
-├── sidecars/git_tree/
-│   ├── sidecar.json                   # Aux Pane UI sidecar manifest
-│   ├── main.mjs                       # HTTP API & fs.watch manager
-│   ├── git.mjs                        # Read-only Git status & tree builder
-│   ├── diff.mjs                       # File preview & unified diff generator
-│   ├── security.mjs                   # Root registration & path-traversal guard
-│   └── public/                        # Zero-build frontend UI
-└── tests/git-tree.test.mjs            # Unit & integration tests
-```
-
-```bash
-npm test                         # Run unit and Sidecar integration tests
-agy plugin validate --strict .   # Validate manifest and sidecar configuration
-```
+- **Internal Structure**:
+  - `plugin.json`: Plugin manifest and metadata
+  - `assets/`: Series-aligned faceted emblem (`logo.svg`) and monochrome toolbar icon (`toolbar-icon.svg`)
+  - `sidecars/git_tree/`: `sidecar.json` (Aux Pane UI declaration), `main.mjs` (HTTP API & `fs.watch`), `git.mjs` (read-only Git status & tree builder), `diff.mjs` (read-only preview & Unified Diff), `security.mjs` (root registration & path-traversal guard), and `public/` (zero-build frontend UI)
+  - `tests/git-tree.test.mjs`: Parser, security boundary, real Git repository, and Sidecar HTTP integration tests
