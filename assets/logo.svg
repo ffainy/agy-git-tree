@@ -1,10 +1,102 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
-  <rect x="12" y="12" width="104" height="104" rx="24" fill="#18181B" stroke="#2E2E36" stroke-width="2"/>
-  <path d="M30 40C30 35.5817 33.5817 32 38 32H54L61 40H90C94.4183 40 98 43.5817 98 48V88C98 92.4183 94.4183 96 90 96H38C33.5817 96 30 92.4183 30 88V40Z" fill="#23232B" stroke="#52525E" stroke-width="3"/>
-  <path d="M46 56V78" stroke="#E2B93D" stroke-width="4" stroke-linecap="round"/>
-  <path d="M46 66C46 66 56 66 64 66C70 66 74 62 74 56" stroke="#4EC970" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="46" cy="54" r="5" fill="#E2B93D"/>
-  <circle cx="46" cy="80" r="5" fill="#4EC9B0"/>
-  <circle cx="74" cy="54" r="5" fill="#4EC970"/>
-  <path d="M62 80H84" stroke="#8F90A0" stroke-width="3.5" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <linearGradient id="gt-b-bg" x1="24" y1="16" x2="232" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#17222b"/>
+      <stop offset="55%" stop-color="#0f151d"/>
+      <stop offset="100%" stop-color="#080c11"/>
+    </linearGradient>
+    <linearGradient id="gt-b-rim" x1="20" y1="20" x2="236" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7ef0be" stop-opacity="0.80"/>
+      <stop offset="50%" stop-color="#354d63" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#ffd166" stop-opacity="0.80"/>
+    </linearGradient>
+    <radialGradient id="gt-b-aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4fd1a5" stop-opacity="0.26"/>
+      <stop offset="65%" stop-color="#3b82b8" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#0f151d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gt-b-tab" x1="54" y1="68" x2="126" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ccffe8"/>
+      <stop offset="100%" stop-color="#3ec98c"/>
+    </linearGradient>
+    <linearGradient id="gt-b-tl" x1="54" y1="84" x2="128" y2="134" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6b82a8"/>
+      <stop offset="100%" stop-color="#3e5173"/>
+    </linearGradient>
+    <linearGradient id="gt-b-tr" x1="128" y1="84" x2="202" y2="134" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#53688f"/>
+      <stop offset="100%" stop-color="#2e3f5e"/>
+    </linearGradient>
+    <linearGradient id="gt-b-bl" x1="54" y1="134" x2="128" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#374869"/>
+      <stop offset="100%" stop-color="#1d283d"/>
+    </linearGradient>
+    <linearGradient id="gt-b-br" x1="128" y1="134" x2="202" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#293752"/>
+      <stop offset="100%" stop-color="#141c2e"/>
+    </linearGradient>
+    <linearGradient id="gt-b-trunk" x1="94" y1="108" x2="94" y2="164" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#7ef0be"/>
+    </linearGradient>
+    <linearGradient id="gt-b-branch" x1="158" y1="110" x2="94" y2="156" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffe58f"/>
+      <stop offset="100%" stop-color="#6ee7b7"/>
+    </linearGradient>
+    <linearGradient id="gt-b-orbit-b" x1="36" y1="136" x2="220" y2="136" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7ef0be" stop-opacity="0.14"/>
+      <stop offset="50%" stop-color="#ffd166" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#ffd166" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="gt-b-orbit-f" x1="36" y1="136" x2="220" y2="136" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7ef0be" stop-opacity="0.18"/>
+      <stop offset="30%" stop-color="#5ee3a8"/>
+      <stop offset="56%" stop-color="#fffbe6"/>
+      <stop offset="82%" stop-color="#ffd166"/>
+      <stop offset="100%" stop-color="#f5b74c" stop-opacity="0.24"/>
+    </linearGradient>
+    <filter id="gt-b-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect x="12" y="12" width="232" height="232" rx="56" fill="url(#gt-b-bg)" stroke="url(#gt-b-rim)" stroke-width="2.5"/>
+  <circle cx="128" cy="128" r="88" fill="url(#gt-b-aura)"/>
+
+  <!-- 后景轻盈星轨 -->
+  <path d="M 38 136 A 90 29 0 0 1 218 136" transform="rotate(-24 128 136)" stroke="url(#gt-b-orbit-b)" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- 多切面星银晶质目录徽章 -->
+  <path d="M 66 68 L 112 68 L 128 84 L 54 84 L 54 80 Z" fill="url(#gt-b-tab)"/>
+  <path d="M 54 84 L 128 84 L 128 134 L 54 134 Z" fill="url(#gt-b-tl)"/>
+  <path d="M 128 84 L 190 84 L 202 96 L 202 134 L 128 134 Z" fill="url(#gt-b-tr)"/>
+  <path d="M 54 134 L 128 134 L 128 190 L 66 190 L 54 178 Z" fill="url(#gt-b-bl)"/>
+  <path d="M 128 134 L 202 134 L 202 178 L 190 190 L 128 190 Z" fill="url(#gt-b-br)"/>
+
+  <!-- 晶面棱线与微光描边 -->
+  <path d="M 66 68 L 112 68 L 128 84 L 190 84 L 202 96 L 202 178 L 190 190 L 66 190 L 54 178 L 54 80 Z" stroke="#c8e3ff" stroke-opacity="0.55" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M 54 84 L 128 84 M 128 84 L 128 190 M 54 134 L 202 134" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.2"/>
+
+  <!-- 目录内发光 Git 状态树 -->
+  <path d="M 94 120 L 94 152" stroke="url(#gt-b-trunk)" stroke-width="8.2" stroke-linecap="round"/>
+  <path d="M 158 120 C 158 140 94 137 94 152" stroke="url(#gt-b-branch)" stroke-width="8.2" stroke-linecap="round"/>
+  <circle cx="94" cy="110" r="9.5" fill="#141e30" stroke="#ffffff" stroke-width="4.2"/>
+  <circle cx="94" cy="162" r="9.5" fill="#141e30" stroke="#6ee7b7" stroke-width="4.2"/>
+  <circle cx="158" cy="110" r="9.5" fill="#141e30" stroke="#ffd166" stroke-width="4.2"/>
+  <circle cx="158" cy="110" r="3.2" fill="#fff7d6"/>
+
+  <!-- 右下角极简目录行条 -->
+  <path d="M 134 152 H 176" stroke="#c8dcf5" stroke-opacity="0.62" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M 146 166 H 176" stroke="#9ab4d6" stroke-opacity="0.50" stroke-width="5.2" stroke-linecap="round"/>
+
+  <!-- 前景发光星轨 -->
+  <g filter="url(#gt-b-glow)" transform="rotate(-24 128 136)">
+    <path d="M 218 136 A 90 29 0 0 1 38 136" stroke="#ffd166" stroke-opacity="0.28" stroke-width="7.5" stroke-linecap="round"/>
+    <path d="M 218 136 A 90 29 0 0 1 38 136" stroke="url(#gt-b-orbit-f)" stroke-width="3.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- 家族星芒与微光点缀 -->
+  <path d="M 192 54 C 192 61 197 66 204 66 C 197 66 192 71 192 78 C 192 71 187 66 180 66 C 187 66 192 61 192 54 Z" fill="#fff1b8"/>
+  <circle cx="62" cy="204" r="3.8" fill="#7ef0be" opacity="0.88"/>
 </svg>
