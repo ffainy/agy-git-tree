@@ -46,6 +46,15 @@
   --toast-shadow: 0 8px 24px rgba(4, 10, 6, 0.44);
   --sb-thumb: rgba(132, 186, 148, 0.20);
   --sb-thumb-hover: rgba(132, 186, 148, 0.38);
+
+  --chip-hover-bg: var(--hakiaura-icon-chip-hover-bg, linear-gradient(180deg, rgba(235, 252, 233, 0.105) 0%, rgba(87, 184, 133, 0.08) 100%));
+  --chip-hover-shadow: var(--hakiaura-icon-chip-hover-shadow, 0 3px 10px -2px rgba(4, 10, 6, 0.42), inset 0 1px 0 rgba(235, 252, 233, 0.14), inset 0 0 0 1px rgba(114, 209, 158, 0.16));
+  --chip-active-bg: var(--hakiaura-icon-chip-active-bg, linear-gradient(180deg, rgba(87, 184, 133, 0.20) 0%, rgba(87, 184, 133, 0.10) 100%));
+  --chip-active-shadow: var(--hakiaura-icon-chip-active-shadow, inset 0 1px 0 rgba(235, 252, 233, 0.16), inset 0 0 0 1px rgba(114, 209, 158, 0.26));
+  --chip-active-ink: var(--hakiaura-icon-chip-active-ink, #89d8ad);
+  --chip-indicator: var(--hakiaura-icon-chip-indicator, #72d19e);
+  --chip-indicator-glow: var(--hakiaura-icon-chip-indicator-glow, rgba(87, 184, 133, 0.66));
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html[data-theme="light"] {
@@ -93,6 +102,14 @@ html[data-theme="light"] {
   --toast-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
   --sb-thumb: rgba(15, 32, 22, 0.16);
   --sb-thumb-hover: rgba(15, 32, 22, 0.30);
+
+  --chip-hover-bg: var(--hakiaura-icon-chip-hover-bg, linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(43, 138, 91, 0.068) 100%));
+  --chip-hover-shadow: var(--hakiaura-icon-chip-hover-shadow, 0 2px 6px -1px rgba(15, 32, 22, 0.09), 0 1px 2px rgba(15, 32, 22, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.90), inset 0 0 0 1px rgba(43, 138, 91, 0.12));
+  --chip-active-bg: var(--hakiaura-icon-chip-active-bg, linear-gradient(180deg, rgba(43, 138, 91, 0.125) 0%, rgba(43, 138, 91, 0.065) 100%));
+  --chip-active-shadow: var(--hakiaura-icon-chip-active-shadow, inset 0 1px 0 rgba(255, 255, 255, 0.72), inset 0 0 0 1px rgba(43, 138, 91, 0.17));
+  --chip-active-ink: var(--hakiaura-icon-chip-active-ink, #1d6b44);
+  --chip-indicator: var(--hakiaura-icon-chip-indicator, #2b8a5b);
+  --chip-indicator-glow: var(--hakiaura-icon-chip-indicator-glow, rgba(43, 138, 91, 0.56));
 }
 
 * {
@@ -213,26 +230,54 @@ button, input, select {
 }
 
 .ws-toggle-btn {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 5px;
   flex: 0 0 auto;
-  padding: 2px 4px;
-  margin-left: -4px;
+  padding: 2px 5px;
+  margin-left: -5px;
   border: none;
-  border-radius: 5px;
+  border-radius: 6px;
   background: transparent;
   color: var(--muted-fg);
   font-size: 13px;
   font-weight: 500;
   letter-spacing: -0.005em;
   cursor: pointer;
-  transition: color 120ms ease, background-color 120ms ease;
+  transition: color 150ms ease;
 }
 
-.ws-toggle-btn:hover {
+.ws-toggle-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--chip-hover-bg);
+  box-shadow: var(--chip-hover-shadow);
+  opacity: 0;
+  transform: scale(0.84);
+  transition: opacity 150ms ease, transform 200ms var(--ease-spring);
+}
+
+.ws-toggle-btn:hover,
+.ws-toggle-btn:focus-visible {
   color: var(--fg);
-  background: var(--control-hover);
+  outline: none;
+}
+
+.ws-toggle-btn:hover::before,
+.ws-toggle-btn:focus-visible::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ws-toggle-btn:active::before {
+  transform: scale(0.94);
+  transition-duration: 90ms;
 }
 
 .ws-chevron {
@@ -315,35 +360,100 @@ button, input, select {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 1px;
+  gap: 2px;
   flex: 0 0 auto;
 }
 
 .header-icon-btn {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
   min-width: 24px;
   height: 24px;
-  padding: 0 4px;
-  border: none;
-  border-radius: 5px;
+  padding: 0 5px;
+  border: 1px solid transparent;
+  border-radius: 6px;
   background: transparent;
   color: var(--muted-fg);
   cursor: pointer;
+  outline: none;
   font-size: 11.5px;
-  transition: background-color 120ms ease, color 120ms ease;
+  transition: color 150ms ease;
 }
 
-.header-icon-btn:hover {
-  background: var(--control-hover);
+.header-icon-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--chip-hover-bg);
+  box-shadow: var(--chip-hover-shadow);
+  opacity: 0;
+  transform: scale(0.76);
+  transition:
+    opacity 150ms ease,
+    transform 210ms var(--ease-spring),
+    background 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.header-icon-btn svg {
+  transition: transform 180ms var(--ease-spring), color 150ms ease;
+}
+
+.header-icon-btn:hover,
+.header-icon-btn:focus-visible {
   color: var(--fg);
 }
 
+.header-icon-btn:hover::before,
+.header-icon-btn:focus-visible::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.header-icon-btn:active::before {
+  transform: scale(0.93);
+  transition-duration: 90ms;
+}
+
+.header-icon-btn:active svg {
+  transform: scale(0.90);
+  transition-duration: 90ms;
+}
+
 .header-icon-btn.active {
-  background: var(--active-btn-bg);
-  color: var(--active-btn-fg);
+  color: var(--chip-active-ink);
+}
+
+.header-icon-btn.active::before {
+  opacity: 1;
+  transform: scale(1);
+  background: var(--chip-active-bg);
+  box-shadow: var(--chip-active-shadow);
+}
+
+.header-icon-btn.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 1.5px;
+  width: 9px;
+  height: 2px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: var(--chip-indicator);
+  box-shadow: 0 0 7px var(--chip-indicator-glow);
+  pointer-events: none;
+}
+
+#refresh-btn:not(.spinning):hover svg {
+  transform: rotate(42deg);
 }
 
 .changes-count {
@@ -355,7 +465,7 @@ button, input, select {
 }
 
 .header-icon-btn.active .changes-count {
-  color: var(--active-btn-fg);
+  color: var(--chip-active-ink);
 }
 
 @keyframes spin-refresh {
@@ -419,6 +529,7 @@ html[data-theme="light"] .filter-box input:focus {
 
 .filter-clear {
   position: absolute;
+  isolation: isolate;
   right: 5px;
   width: 20px;
   height: 20px;
@@ -429,13 +540,40 @@ html[data-theme="light"] .filter-box input:focus {
   background: transparent;
   color: var(--muted-fg);
   cursor: pointer;
-  border-radius: 4px;
+  border-radius: 5px;
   padding: 0;
+  transition: color 150ms ease;
 }
 
-.filter-clear:hover {
-  background: var(--control-hover);
+.filter-clear::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--chip-hover-bg);
+  box-shadow: var(--chip-hover-shadow);
+  opacity: 0;
+  transform: scale(0.76);
+  transition: opacity 140ms ease, transform 200ms var(--ease-spring);
+}
+
+.filter-clear:hover,
+.filter-clear:focus-visible {
   color: var(--fg);
+  outline: none;
+}
+
+.filter-clear:hover::before,
+.filter-clear:focus-visible::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.filter-clear:active::before {
+  transform: scale(0.92);
+  transition-duration: 90ms;
 }
 
 /* ---------------------------------------------------------------------------
@@ -592,6 +730,8 @@ html[data-theme="light"] .filter-box input:focus {
 }
 
 .row-copy-btn {
+  position: relative;
+  isolation: isolate;
   opacity: 0;
   flex: 0 0 auto;
   height: 20px;
@@ -601,9 +741,23 @@ html[data-theme="light"] .filter-box input:focus {
   color: var(--muted-fg);
   font-size: 11.5px;
   font-family: var(--mono-font);
-  border-radius: 4px;
+  border-radius: 5px;
   cursor: pointer;
-  transition: opacity 110ms ease, background-color 110ms ease, color 110ms ease;
+  transition: opacity 110ms ease, color 140ms ease;
+}
+
+.row-copy-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--chip-hover-bg);
+  box-shadow: var(--chip-hover-shadow);
+  opacity: 0;
+  transform: scale(0.76);
+  transition: opacity 140ms ease, transform 200ms var(--ease-spring);
 }
 
 .tree-row:hover .row-copy-btn,
@@ -611,9 +765,21 @@ html[data-theme="light"] .filter-box input:focus {
   opacity: 1;
 }
 
-.row-copy-btn:hover {
-  background: var(--control-hover);
+.row-copy-btn:hover,
+.row-copy-btn:focus-visible {
   color: var(--fg-bright);
+  outline: none;
+}
+
+.row-copy-btn:hover::before,
+.row-copy-btn:focus-visible::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.row-copy-btn:active::before {
+  transform: scale(0.92);
+  transition-duration: 90ms;
 }
 
 /* Native Review-style clean colored status letter */
