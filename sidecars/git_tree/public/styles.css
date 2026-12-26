@@ -5,21 +5,22 @@
 
   --bg: var(--background, #111612);
   --fg: var(--foreground, #cddbcc);
-  --fg-soft: #aebfb0;
-  --fg-bright: #e4efe2;
+  --fg-soft: var(--secondary-foreground, color-mix(in srgb, var(--fg) 84%, transparent));
+  --fg-bright: color-mix(in srgb, var(--fg) 92%, #ffffff);
   --muted-fg: var(--muted-foreground, #7c9180);
-  --subtle-fg: #607364;
-  --line-border: var(--border, rgba(180, 224, 190, 0.11));
-  --divider-col: rgba(180, 224, 190, 0.085);
-  --surface-subtle: rgba(180, 224, 190, 0.03);
-  --control-hover: rgba(180, 224, 190, 0.075);
-  --input-bg: rgba(180, 224, 190, 0.025);
-  --input-focus-bg: rgba(180, 224, 190, 0.045);
+  --subtle-fg: color-mix(in srgb, var(--muted-fg) 78%, transparent);
+  --line-border: var(--border, color-mix(in srgb, var(--fg) 12%, transparent));
+  --divider-col: color-mix(in srgb, var(--fg) 8.5%, transparent);
+  --surface-subtle: color-mix(in srgb, var(--fg) 3.5%, transparent);
+  --control-hover: color-mix(in srgb, var(--fg) 7.5%, transparent);
+  --input-bg: color-mix(in srgb, var(--secondary, var(--fg)) 32%, transparent);
+  --input-focus-bg: color-mix(in srgb, var(--secondary, var(--fg)) 48%, transparent);
   --accent: var(--primary, #57b885);
-  --focus-ring: rgba(87, 184, 133, 0.24);
+  --focus-ring: color-mix(in srgb, var(--accent) 22%, transparent);
+  --focus-border: color-mix(in srgb, var(--accent) 44%, var(--line-border));
 
-  --folder-stroke: #7a8d80;
-  --folder-stroke-open: #96ad9c;
+  --folder-stroke: color-mix(in srgb, var(--muted-fg) 90%, transparent);
+  --folder-stroke-open: var(--fg-soft);
 
   --git-M: #e2be6c;
   --git-A: #5cc487;
@@ -32,20 +33,20 @@
   --diff-add-gutter: rgba(92, 196, 135, 0.18);
   --diff-del-bg: rgba(228, 121, 121, 0.115);
   --diff-del-gutter: rgba(228, 121, 121, 0.19);
-  --diff-hunk-bg: rgba(110, 207, 160, 0.08);
-  --diff-hunk-fg: #75c69e;
-  --gutter-border: rgba(180, 224, 190, 0.07);
+  --diff-hunk-bg: color-mix(in srgb, var(--accent) 9%, transparent);
+  --diff-hunk-fg: color-mix(in srgb, var(--accent) 78%, var(--fg));
+  --gutter-border: color-mix(in srgb, var(--fg) 7%, transparent);
 
-  --row-selected: rgba(180, 224, 190, 0.095);
-  --row-hover: rgba(180, 224, 190, 0.05);
-  --active-btn-bg: rgba(87, 184, 133, 0.13);
-  --active-btn-fg: #89d8ad;
-  --indent-guide: rgba(180, 224, 190, 0.065);
-  --indent-guide-hover: rgba(180, 224, 190, 0.12);
-  --toast-bg: rgba(18, 25, 20, 0.96);
+  --row-selected: var(--secondary, color-mix(in srgb, var(--fg) 10%, transparent));
+  --row-hover: color-mix(in srgb, var(--secondary, var(--fg)) 55%, transparent);
+  --active-btn-bg: color-mix(in srgb, var(--accent) 14%, transparent);
+  --active-btn-fg: color-mix(in srgb, var(--accent) 82%, #ffffff);
+  --indent-guide: color-mix(in srgb, var(--fg) 7%, transparent);
+  --indent-guide-hover: color-mix(in srgb, var(--fg) 13%, transparent);
+  --toast-bg: color-mix(in srgb, var(--card, var(--bg)) 96%, transparent);
   --toast-shadow: 0 8px 24px rgba(4, 10, 6, 0.44);
-  --sb-thumb: rgba(132, 186, 148, 0.20);
-  --sb-thumb-hover: rgba(132, 186, 148, 0.38);
+  --sb-thumb: color-mix(in srgb, var(--fg) 18%, transparent);
+  --sb-thumb-hover: color-mix(in srgb, var(--accent) 46%, var(--fg));
 
   --chip-hover-bg: var(--hakiaura-icon-chip-hover-bg, linear-gradient(180deg, rgba(235, 252, 233, 0.105) 0%, rgba(87, 184, 133, 0.08) 100%));
   --chip-hover-shadow: var(--hakiaura-icon-chip-hover-shadow, 0 3px 10px -2px rgba(4, 10, 6, 0.42), inset 0 1px 0 rgba(235, 252, 233, 0.14), inset 0 0 0 1px rgba(114, 209, 158, 0.16));
@@ -61,21 +62,22 @@ html[data-theme="light"] {
   color-scheme: light;
   --bg: var(--background, #ffffff);
   --fg: var(--foreground, #1f2521);
-  --fg-soft: #3f4a42;
-  --fg-bright: #111613;
+  --fg-soft: var(--secondary-foreground, color-mix(in srgb, var(--fg) 78%, transparent));
+  --fg-bright: var(--foreground, #111613);
   --muted-fg: var(--muted-foreground, #647168);
-  --subtle-fg: #87948b;
-  --line-border: var(--border, rgba(15, 32, 22, 0.11));
-  --divider-col: rgba(15, 32, 22, 0.08);
-  --surface-subtle: rgba(15, 32, 22, 0.02);
-  --control-hover: rgba(15, 32, 22, 0.055);
-  --input-bg: rgba(15, 32, 22, 0.025);
-  --input-focus-bg: rgba(15, 32, 22, 0.04);
+  --subtle-fg: color-mix(in srgb, var(--muted-fg) 78%, transparent);
+  --line-border: var(--border, color-mix(in srgb, var(--fg) 12%, transparent));
+  --divider-col: color-mix(in srgb, var(--fg) 8.5%, transparent);
+  --surface-subtle: color-mix(in srgb, var(--fg) 2.5%, transparent);
+  --control-hover: color-mix(in srgb, var(--fg) 5.5%, transparent);
+  --input-bg: color-mix(in srgb, var(--secondary, var(--fg)) 36%, transparent);
+  --input-focus-bg: color-mix(in srgb, var(--secondary, var(--fg)) 52%, transparent);
   --accent: var(--primary, #2b8a5b);
-  --focus-ring: rgba(43, 138, 91, 0.20);
+  --focus-ring: color-mix(in srgb, var(--accent) 18%, transparent);
+  --focus-border: color-mix(in srgb, var(--accent) 46%, var(--line-border));
 
-  --folder-stroke: #728077;
-  --folder-stroke-open: #4f5e54;
+  --folder-stroke: color-mix(in srgb, var(--muted-fg) 92%, transparent);
+  --folder-stroke-open: var(--fg-soft);
 
   --git-M: #b45309;
   --git-A: #15803d;
@@ -88,20 +90,20 @@ html[data-theme="light"] {
   --diff-add-gutter: rgba(21, 128, 61, 0.15);
   --diff-del-bg: rgba(185, 28, 28, 0.085);
   --diff-del-gutter: rgba(185, 28, 28, 0.15);
-  --diff-hunk-bg: rgba(15, 118, 110, 0.07);
-  --diff-hunk-fg: #0f766e;
-  --gutter-border: rgba(15, 32, 22, 0.075);
+  --diff-hunk-bg: color-mix(in srgb, var(--accent) 8%, transparent);
+  --diff-hunk-fg: var(--accent);
+  --gutter-border: color-mix(in srgb, var(--fg) 8%, transparent);
 
-  --row-selected: rgba(43, 138, 91, 0.10);
-  --row-hover: rgba(15, 32, 22, 0.04);
-  --active-btn-bg: rgba(43, 138, 91, 0.12);
-  --active-btn-fg: #1d6b44;
-  --indent-guide: rgba(15, 32, 22, 0.075);
-  --indent-guide-hover: rgba(15, 32, 22, 0.14);
-  --toast-bg: rgba(255, 255, 255, 0.96);
+  --row-selected: var(--secondary, color-mix(in srgb, var(--fg) 8%, transparent));
+  --row-hover: color-mix(in srgb, var(--secondary, var(--fg)) 52%, transparent);
+  --active-btn-bg: color-mix(in srgb, var(--accent) 12%, transparent);
+  --active-btn-fg: var(--accent);
+  --indent-guide: color-mix(in srgb, var(--fg) 8%, transparent);
+  --indent-guide-hover: color-mix(in srgb, var(--fg) 15%, transparent);
+  --toast-bg: color-mix(in srgb, var(--card, var(--bg)) 96%, transparent);
   --toast-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
-  --sb-thumb: rgba(15, 32, 22, 0.16);
-  --sb-thumb-hover: rgba(15, 32, 22, 0.30);
+  --sb-thumb: color-mix(in srgb, var(--fg) 18%, transparent);
+  --sb-thumb-hover: color-mix(in srgb, var(--accent) 48%, var(--fg));
 
   --chip-hover-bg: var(--hakiaura-icon-chip-hover-bg, linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(43, 138, 91, 0.068) 100%));
   --chip-hover-shadow: var(--hakiaura-icon-chip-hover-shadow, 0 2px 6px -1px rgba(15, 32, 22, 0.09), 0 1px 2px rgba(15, 32, 22, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.90), inset 0 0 0 1px rgba(43, 138, 91, 0.12));
@@ -518,13 +520,9 @@ button, input, select {
 }
 
 .filter-box input:focus {
-  border-color: rgba(180, 224, 190, 0.24);
+  border-color: var(--focus-border);
   background: var(--input-focus-bg);
   box-shadow: 0 0 0 2px var(--focus-ring);
-}
-
-html[data-theme="light"] .filter-box input:focus {
-  border-color: rgba(43, 138, 91, 0.35);
 }
 
 .filter-clear {
