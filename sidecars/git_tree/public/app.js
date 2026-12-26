@@ -74,17 +74,27 @@
   // ---------------------------------------------------------------------------
   // Theme Sync (Light / Dark contrast detection)
   // ---------------------------------------------------------------------------
-  function parseRgb(colorStr) {
-    const m = /rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i.exec(colorStr || '');
+  function parseOpaqueRgb(colorStr) {
+    const raw = String(colorStr || '').trim();
+    if (!raw || raw === 'transparent') return null;
+    const m = /^rgba?\(\s*([\d.]+)\s*[,\s]\s*([\d.]+)\s*[,\s]\s*([\d.]+)(?:\s*[,/]\s*([\d.]+%?))?\s*\)$/i.exec(raw);
     if (!m) return null;
+    if (m[4] !== undefined) {
+      const alpha = m[4].endsWith('%') ? Number.parseFloat(m[4]) / 100 : Number.parseFloat(m[4]);
+      if (!Number.isFinite(alpha) || alpha <= 0.01) return null;
+    }
     return [Number(m[1]), Number(m[2]), Number(m[3])];
   }
 
-  function syncThemeContrast() {
+  function syncThemeContrast(explicitScheme) {
+    if (explicitScheme === 'light' || explicitScheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', explicitScheme);
+      return;
+    }
     requestAnimationFrame(() => {
       const bodyBg = getComputedStyle(document.body).backgroundColor;
       const rootBg = getComputedStyle(document.documentElement).backgroundColor;
-      const rgb = parseRgb(bodyBg) || parseRgb(rootBg);
+      const rgb = parseOpaqueRgb(bodyBg) || parseOpaqueRgb(rootBg);
       if (!rgb) return;
       const luminance = (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255;
       document.documentElement.setAttribute('data-theme', luminance > 0.55 ? 'light' : 'dark');
@@ -93,7 +103,7 @@
 
   window.addEventListener('message', (event) => {
     if (event.data?.type === 'theme-change') {
-      syncThemeContrast();
+      syncThemeContrast(event.data.scheme);
     }
   });
   syncThemeContrast();
